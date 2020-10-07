@@ -99,8 +99,8 @@ RUN \
         curl -sL https://versaweb.dl.sourceforge.net/project/opencore-amr/opencore-amr/opencore-amr-${OPENCOREAMR_VERSION}.tar.gz | \
         tar -zx --strip-components=1 && \
         ./configure --prefix="${PREFIX}" --enable-shared  && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## x264 http://www.videolan.org/developers/x264.html
 RUN \
@@ -110,8 +110,8 @@ RUN \
         curl -sL https://download.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-${X264_VERSION}.tar.bz2 | \
         tar -jx --strip-components=1 && \
         ./configure --prefix="${PREFIX}" --enable-shared --enable-pic --disable-cli && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### x265 http://x265.org/
 RUN \
@@ -136,8 +136,8 @@ RUN \
         echo ${OGG_SHA256SUM} | sha256sum --check && \
         tar -zx --strip-components=1 -f libogg-${OGG_VERSION}.tar.gz && \
         ./configure --prefix="${PREFIX}" --enable-shared  && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libopus https://www.opus-codec.org/
 RUN \
@@ -149,8 +149,8 @@ RUN \
         tar -zx --strip-components=1 -f opus-${OPUS_VERSION}.tar.gz && \
         autoreconf -fiv && \
         ./configure --prefix="${PREFIX}" --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libvorbis https://xiph.org/vorbis/
 RUN \
@@ -161,8 +161,8 @@ RUN \
         echo ${VORBIS_SHA256SUM} | sha256sum --check && \
         tar -zx --strip-components=1 -f libvorbis-${VORBIS_VERSION}.tar.gz && \
         ./configure --prefix="${PREFIX}" --with-ogg="${PREFIX}" --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libtheora http://www.theora.org/
 RUN \
@@ -175,8 +175,8 @@ RUN \
         curl -sL 'http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD' -o config.guess && \
         curl -sL 'http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD' -o config.sub && \
         ./configure --prefix="${PREFIX}" --with-ogg="${PREFIX}" --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libvpx https://www.webmproject.org/code/
 RUN \
@@ -187,8 +187,8 @@ RUN \
         tar -zx --strip-components=1 && \
         ./configure --prefix="${PREFIX}" --enable-vp8 --enable-vp9 --enable-vp9-highbitdepth --enable-pic --enable-shared \
         --disable-debug --disable-examples --disable-docs --disable-install-bins  && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libwebp https://developers.google.com/speed/webp/
 RUN \
@@ -198,8 +198,8 @@ RUN \
         curl -sL https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-${WEBP_VERSION}.tar.gz | \
         tar -zx --strip-components=1 && \
         ./configure --prefix="${PREFIX}" --enable-shared  && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### libmp3lame http://lame.sourceforge.net/
 RUN \
@@ -209,8 +209,8 @@ RUN \
         curl -sL https://versaweb.dl.sourceforge.net/project/lame/lame/$(echo ${LAME_VERSION} | sed -e 's/[^0-9]*\([0-9]*\)[.]\([0-9]*\)[.]\([0-9]*\)\([0-9A-Za-z-]*\)/\1.\2/')/lame-${LAME_VERSION}.tar.gz | \
         tar -zx --strip-components=1 && \
         ./configure --prefix="${PREFIX}" --bindir="${PREFIX}/bin" --enable-shared --enable-nasm --disable-frontend && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### xvid https://www.xvid.com/
 RUN \
@@ -222,8 +222,8 @@ RUN \
         tar -zx -f xvidcore-${XVID_VERSION}.tar.gz && \
         cd xvidcore/build/generic && \
         ./configure --prefix="${PREFIX}" --bindir="${PREFIX}/bin" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ### fdk-aac https://github.com/mstorsjo/fdk-aac
 RUN \
@@ -234,8 +234,8 @@ RUN \
         tar -zx --strip-components=1 && \
         autoreconf -fiv && \
         ./configure --prefix="${PREFIX}" --enable-shared --datadir="${DIR}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## openjpeg https://github.com/uclouvain/openjpeg
 RUN \
@@ -246,8 +246,8 @@ RUN \
         tar -zx --strip-components=1 && \
         export CFLAGS="${CFLAGS} -DPNG_ARM_NEON_OPT=0" && \
         cmake -DBUILD_THIRDPARTY:BOOL=ON -DCMAKE_INSTALL_PREFIX="${PREFIX}" . && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## freetype https://www.freetype.org/
 RUN  \
@@ -258,8 +258,8 @@ RUN  \
         echo ${FREETYPE_SHA256SUM} | sha256sum --check && \
         tar -zx --strip-components=1 -f freetype-${FREETYPE_VERSION}.tar.gz && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## libvstab https://github.com/georgmartius/vid.stab
 RUN  \
@@ -270,8 +270,8 @@ RUN  \
         echo ${LIBVIDSTAB_SHA256SUM} | sha256sum --check &&  \
         tar -zx --strip-components=1 -f v${LIBVIDSTAB_VERSION}.tar.gz && \
         cmake -DCMAKE_INSTALL_PREFIX="${PREFIX}" . && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## fridibi https://www.fribidi.org/
 RUN  \
@@ -285,7 +285,7 @@ RUN  \
         ./bootstrap --no-config --auto && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
         make -j1 && \
-        make install && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## fontconfig https://www.freedesktop.org/wiki/Software/fontconfig/
 RUN  \
@@ -295,8 +295,8 @@ RUN  \
         curl -sLO https://www.freedesktop.org/software/fontconfig/release/fontconfig-${FONTCONFIG_VERSION}.tar.bz2 && \
         tar -jx --strip-components=1 -f fontconfig-${FONTCONFIG_VERSION}.tar.bz2 && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## libass https://github.com/libass/libass
 RUN  \
@@ -308,8 +308,8 @@ RUN  \
         tar -zx --strip-components=1 -f ${LIBASS_VERSION}.tar.gz && \
         ./autogen.sh && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 ## kvazaar https://github.com/ultravideo/kvazaar
 RUN \
@@ -320,8 +320,8 @@ RUN \
         tar -zx --strip-components=1 -f v${KVAZAAR_VERSION}.tar.gz && \
         ./autogen.sh && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -344,8 +344,8 @@ RUN \
         curl -sLO https://www.x.org/archive//individual/util/util-macros-${XORG_MACROS_VERSION}.tar.gz && \
         tar -zx --strip-components=1 -f util-macros-${XORG_MACROS_VERSION}.tar.gz && \
         ./configure --srcdir=${DIR} --prefix="${PREFIX}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -357,8 +357,8 @@ RUN \
         curl -sL 'http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.guess;hb=HEAD' -o config.guess && \
         curl -sL 'http://git.savannah.gnu.org/gitweb/?p=config.git;a=blob_plain;f=config.sub;hb=HEAD' -o config.sub && \
         ./configure --srcdir=${DIR} --prefix="${PREFIX}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -368,8 +368,8 @@ RUN \
         curl -sLO https://www.x.org/archive/individual/lib/libXau-${XAU_VERSION}.tar.gz && \
         tar -zx --strip-components=1 -f libXau-${XAU_VERSION}.tar.gz && \
         ./configure --srcdir=${DIR} --prefix="${PREFIX}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -379,8 +379,8 @@ RUN \
         curl -sLO https://xcb.freedesktop.org/dist/libpthread-stubs-${LIBPTHREAD_STUBS_VERSION}.tar.gz && \
         tar -zx --strip-components=1 -f libpthread-stubs-${LIBPTHREAD_STUBS_VERSION}.tar.gz && \
         ./configure --prefix="${PREFIX}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -391,8 +391,8 @@ RUN \
         tar -zx --strip-components=1 -f xcb-proto-${XCBPROTO_VERSION}.tar.gz && \
         ACLOCAL_PATH="${PREFIX}/share/aclocal" ./autogen.sh && \
         ./configure --prefix="${PREFIX}" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 RUN \
@@ -403,8 +403,8 @@ RUN \
         tar -zx --strip-components=1 -f libxcb-${LIBXCB_VERSION}.tar.gz && \
         ACLOCAL_PATH="${PREFIX}/share/aclocal" ./autogen.sh && \
         ./configure --prefix="${PREFIX}" --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 ## libxml2 - for libbluray
@@ -416,8 +416,8 @@ RUN \
         echo ${LIBXML2_SHA256SUM} | sha256sum --check && \
         tar -xz --strip-components=1 -f libxml2-v${LIBXML2_VERSION}.tar.gz && \
         ./autogen.sh --prefix="${PREFIX}" --with-ftp=no --with-http=no --with-python=no && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 ## libbluray - Requires libxml, freetype, and fontconfig
@@ -429,8 +429,8 @@ RUN \
         echo ${LIBBLURAY_SHA256SUM} | sha256sum --check && \
         tar -jx --strip-components=1 -f libbluray-${LIBBLURAY_VERSION}.tar.bz2 && \
         ./configure --prefix="${PREFIX}" --disable-examples --disable-bdjava-jar --disable-static --enable-shared && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 ## libzmq https://github.com/zeromq/libzmq/
@@ -443,9 +443,9 @@ RUN \
         tar -xz --strip-components=1 -f v${LIBZMQ_VERSION}.tar.gz && \
         ./autogen.sh && \
         ./configure --prefix="${PREFIX}" && \
-        make && \
+        make -j $(nproc) && \
         make check && \
-        make install && \
+        make -j $(nproc) install && \
         rm -rf ${DIR}
 
 ## ffmpeg https://ffmpeg.org/
@@ -500,8 +500,8 @@ RUN \
         --enable-neon \
         --extra-cflags="-I${PREFIX}/include" \
         --extra-ldflags="-L${PREFIX}/lib" && \
-        make && \
-        make install && \
+        make -j $(nproc) && \
+        make -j $(nproc) install && \
         make tools/zmqsend && cp tools/zmqsend ${PREFIX}/bin/ && \
         make distclean && \
         hash -r && \
