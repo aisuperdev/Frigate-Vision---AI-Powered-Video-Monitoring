@@ -1,14 +1,18 @@
-# nVidia hardware decoder (NVDEC)
+---
+id: nvdec
+title: nVidia hardware decoder
+---
 
 Certain nvidia cards include a hardware decoder, which can greatly improve the
-performance of video decoding. In order to use NVDEC, a special build of 
+performance of video decoding. In order to use NVDEC, a special build of
 ffmpeg with NVDEC support is required. The special docker architecture 'amd64nvidia'
-includes this support for amd64 platforms. An aarch64 for the Jetson, which 
+includes this support for amd64 platforms. An aarch64 for the Jetson, which
 also includes NVDEC may be added in the future.
 
 ## Docker setup
 
 ### Requirements
+
 [nVidia closed source driver](https://www.nvidia.com/en-us/drivers/unix/) required to access NVDEC.
 [nvidia-docker](https://github.com/NVIDIA/nvidia-docker) required to pass NVDEC to docker.
 
@@ -18,6 +22,7 @@ In order to pass NVDEC, the docker engine must be set to `nvidia` and the enviro
 `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,utility,video` must be set.
 
 In a docker compose file, these lines need to be set:
+
 ```
 services:
   frigate:
@@ -26,15 +31,16 @@ services:
     runtime: nvidia
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video 
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
 ```
 
 ### Setting up the configuration file
 
-In your frigate config.yml, you'll need to set ffmpeg to use the hardware decoder. 
-The decoder you choose will depend on the input video. 
+In your frigate config.yml, you'll need to set ffmpeg to use the hardware decoder.
+The decoder you choose will depend on the input video.
 
 A list of supported codecs (you can use `ffmpeg -decoders | grep cuvid` in the container to get a list)
+
 ```
  V..... h263_cuvid           Nvidia CUVID H263 decoder (codec h263)
  V..... h264_cuvid           Nvidia CUVID H264 decoder (codec h264)
@@ -46,7 +52,7 @@ A list of supported codecs (you can use `ffmpeg -decoders | grep cuvid` in the c
  V..... vc1_cuvid            Nvidia CUVID VC1 decoder (codec vc1)
  V..... vp8_cuvid            Nvidia CUVID VP8 decoder (codec vp8)
  V..... vp9_cuvid            Nvidia CUVID VP9 decoder (codec vp9)
- ```
+```
 
 For example, for H265 video (hevc), you'll select `hevc_cuvid`. Add
 `-c:v hevc_covid` to your ffmpeg input arguments:
@@ -55,7 +61,7 @@ For example, for H265 video (hevc), you'll select `hevc_cuvid`. Add
 ffmpeg:
   input_args:
     ...
-    - -c:v 
+    - -c:v
     - hevc_cuvid
 ```
 
@@ -75,7 +81,7 @@ processes:
 | 38%   41C    P2    36W / 125W |   2082MiB /  5942MiB |      5%      Default |
 |                               |                      |                  N/A |
 +-------------------------------+----------------------+----------------------+
-                                                                               
+
 +-----------------------------------------------------------------------------+
 | Processes:                                                                  |
 |  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
@@ -96,10 +102,9 @@ using the fps filter:
 
 ```
   output_args:
-    - -filter:v 
+    - -filter:v
     - fps=fps=5
 ```
 
 This setting, for example, allows Frigate to consume my 10-15fps camera streams on
 my relatively low powered Haswell machine with relatively low cpu usage.
-
